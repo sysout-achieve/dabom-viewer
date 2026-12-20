@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Dabom" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#1F3A5F</item>
+        <item name="android:colorAccent">#E8833A</item>
+        <item name="android:statusBarColor">#F4F1EA</item>
+        <item name="android:navigationBarColor">#F4F1EA</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F4F1EA</item>
+    </style>
+</resources>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>다봄</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="home">
+  <button class="open-btn" id="open" type="button">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+    파일 열기
+  </button>
+  <p class="formats">PDF · 한글(HWP, HWPX) · 워드(DOCX) · 엑셀(XLSX, XLS, CSV) · 텍스트</p>
+
+  <h2 class="section-title">최근에 연 문서</h2>
+  <ul class="recents" id="recents"></ul>
+  <p class="empty" id="empty" hidden>아직 연 문서가 없어요.<br>위 버튼으로 파일을 고르거나, 파일 앱·카톡에서 문서를 누르고 ‘다봄’을 고르면 바로 열려요.</p>
+  <footer class="home-foot">
+    <p>다봄은 인터넷을 쓰지 않아요. 연 파일은 이 폰 밖으로 나가지 않아요.</p>
+    <a href="licenses.html">오픈소스 라이선스</a>
+  </footer>
+</main>
+<script>
+const STAMP = {
+  pdf: ["PDF", "pdf"], hwp: ["한글", "hwp"], hwpx: ["한글", "hwp"],
+  docx: ["워드", "word"], doc: ["워드", "word"],
+  xlsx: ["엑셀", "excel"], xls: ["엑셀", "excel"], csv: ["CSV", "excel"],
+  txt: ["TXT", "text"],
+};
+function ago(t) {
+  const d = new Date(t), now = new Date();
+  const days = Math.floor((now.setHours(0,0,0,0) - new Date(t).setHours(0,0,0,0)) / 864e5);
+  const hm = d.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+  if (days === 0) return "오늘 " + hm;
+  if (days === 1) return "어제 " + hm;
+  return d.toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
+}
+function render() {
+  const list = JSON.parse(window.Dabom.recents());
+  const ul = document.getElementById("recents");
+  ul.innerHTML = "";
+  document.getElementById("empty").hidden = list.length > 0;
+  ul.hidden = list.length === 0;
+  for (const r of list) {
+    const ext = (/\.([a-z0-9]+)$/i.exec(r.name) || [, ""])[1].toLowerCase();
+    const [label, cls] = STAMP[ext] || ["문서", "text"];
+    const li = document.createElement("li");
+    const open = document.createElement("button");
+    open.className = "recent-open";
+    open.type = "button";
+    open.innerHTML = '<span class="stamp"></span><span class="recent-meta"><span class="recent-name"></span><span class="recent-time"></span></span>';
+    open.querySelector(".stamp").textContent = label;
+    open.querySelector(".stamp").classList.add(cls);
+    open.querySelector(".recent-name").textContent = r.name;
+    open.querySelector(".recent-time").textContent = ago(r.time);
+    open.addEventListener("click", () => window.Dabom.openRecent(r.uri));
+    const x = document.createElement("button");
+    x.className = "recent-x";
+    x.type = "button";
+    x.setAttribute("aria-label", r.name + " 목록에서 빼기");
+    x.textContent = "×";
+    x.addEventListener("click", () => { window.Dabom.forgetRecent(r.uri); li.remove(); if (!ul.children.length) render(); });
+    li.append(open, x);
+    ul.appendChild(li);
+  }
+}
+document.getElementById("open").addEventListener("click", () => window.Dabom.pickFile());
+render();
+</script>
+</body>
+</html>
