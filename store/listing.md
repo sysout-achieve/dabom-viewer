@@ -59,4 +59,4 @@ PDF·한글·워드·엑셀을 한 앱에서 열어 보고, 확대하고, 글씨
 ## 그래픽
 - 앱 아이콘: store/icon-512.png
 - 그래픽 이미지: store/feature-graphic-1024x500.png
-- 휴대전화 스크린샷: store/screenshots/01~06.png (1080x2160)
+- 휴대전화 스크린샷: store/screenshots/01~06.png (1080x1920, 9:16)
